@@ -1,0 +1,23 @@
+{
+  "name": "sirebar-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sistema web de restaurante (React + TypeScript + MySQL) basado en Sirebar",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "db:start": "node scripts/start-db.cjs",
+    "dev": "npm run db:start && concurrently -n api,web -c cyan,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "dev:app": "concurrently -n api,web -c cyan,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w server && npm run build -w client",
+    "start": "npm run start -w server",
+    "db:setup": "npm run db:setup -w server",
+    "db:seed": "npm run db:seed -w server",
+    "preview": "npm run preview -w client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
